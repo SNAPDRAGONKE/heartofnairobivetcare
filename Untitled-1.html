@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart of Nairobi Vetcare and Urgent veterinary Services | Mobile Vet Nairobi</title>
+    
+    <!-- Google Fonts: Fraunces for warm serif headings, Plus Jakarta Sans for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp medical & pet icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B5E55',
+                            dark: '#144740',
+                            light: '#247A6E',
+                            soft: '#E8F2F0',
+                        },
+                        cream: {
+                            DEFAULT: '#F9F7F4',
+                            dark: '#F0ECE4',
+                            card: '#FFFFFF',
+                        },
+                        amberx: {
+                            DEFAULT: '#D97736',
+                            dark: '#BF6226',
+                            soft: '#FDF2EA',
+                        },
+                        charcoal: '#1F2928',
+                        muted: '#52605E'
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F4;
+            color: #1F2928;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, .font-serif-heading {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0ECE4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B5E55;
+            border-radius: 4px;
+        }
+        /* Neighborhood active pill animation */
+        .area-pill {
+            transition: all 0.2s ease;
+        }
+        .area-pill:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-white">
+
+    <!-- Top Urgent Notice Bar -->
+    <div class="bg-forest-dark text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-amberx animate-pulse"></span>
+                <span><strong>24/7 Urgent Dispatch Active</strong> across Nairobi — Typical arrival within 45–90 mins.</span>
+            </div>
+            <a href="tel:+254707963203" class="font-semibold text-amber-200 hover:text-white transition flex items-center gap-1.5">
+                <i class="fa-solid fa-phone-volume text-xs"></i> Emergency Line: +254 707 963 203
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-cream-dark transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-forest text-white flex items-center justify-center shadow-sm group-hover:bg-forest-dark transition">
+                        <i class="fa-solid fa-heart-pulse text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl font-bold text-forest leading-tight tracking-tight">Heart of Nairobi</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-muted leading-none mt-0.5">Vetcare & Urgent Services</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
+                    <a href="#services" class="hover:text-forest transition">Services</a>
+                    <a href="#urgent-care" class="hover:text-amberx transition flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation text-amberx text-xs"></i> Urgent Care
+                    </a>
+                    <a href="#how-it-works" class="hover:text-forest transition">How It Works</a>
+                    <a href="#service-areas" class="hover:text-forest transition">Service Areas</a>
+                    <a href="#testimonials" class="hover:text-forest transition">Reviews</a>
+                    <a href="#contact" class="hover:text-forest transition">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Buttons -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openBookingModal('Routine Home Visit')" class="px-4 py-2.5 rounded-xl border border-forest/30 text-forest font-semibold text-sm hover:bg-forest-soft transition">
+                        Book House Call
+                    </button>
+                    <button onclick="openBookingModal('Urgent Care')" class="px-4 py-2.5 rounded-xl bg-amberx hover:bg-amberx-dark text-white font-semibold text-sm shadow-md shadow-amberx/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-truck-medical"></i> Urgent Dispatch
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-forest hover:bg-forest-soft transition">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-cream-dark px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-forest-soft hover:text-forest transition">Services</a>
+            <a href="#urgent-care" class="mobile-link block px-4 py-3 rounded-xl font-medium text-amberx bg-amberx-soft/60">Urgent Care</a>
+            <a href="#how-it-works" class="mobile-link block px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-forest-soft hover:text-forest transition">How It Works</a>
+            <a href="#service-areas" class="mobile-link block px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-forest-soft hover:text-forest transition">Service Areas</a>
+            <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-forest-soft hover:text-forest transition">Testimonials</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-medium text-charcoal hover:bg-forest-soft hover:text-forest transition">Contact</a>
+            <div class="pt-3 flex flex-col gap-2.5 border-t border-cream-dark mt-2">
+                <button onclick="openBookingModal('Urgent Care')" class="w-full py-3.5 rounded-xl bg-amberx text-white font-semibold shadow-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-truck-medical"></i> Request Urgent Dispatch
+                </button>
+                <button onclick="openBookingModal('Routine Home Visit')" class="w-full py-3.5 rounded-xl bg-forest text-white font-semibold shadow-sm">
+                    Schedule a Home Visit
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+            <!-- Decorative subtle background blob -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-forest-soft rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-amberx-soft rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Hero Copy -->
+                    <div class="lg:col-span-7 space-y-7">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-soft border border-forest/15 text-forest text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-location-dot text-amberx"></i>
+                            Serving Nairobi Homes — From Karen to Runda &amp; Ruaraka
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-charcoal leading-[1.12] tracking-tight">
+                            Compassionate Veterinary Care, Right at Your Doorstep in <span class="text-forest">Nairobi</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+                            Skip stressful Nairobi traffic and anxious clinic waiting rooms. Our licensed mobile veterinary team brings calm, thorough wellness exams, diagnostics, and same-day urgent care directly to your home.
+                        </p>
+
+                        <!-- Dual CTAs -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                            <button onclick="openBookingModal('Urgent Care')" class="px-7 py-4 rounded-2xl bg-amberx hover:bg-amberx-dark text-white font-semibold text-base shadow-lg shadow-amberx/25 transition flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-truck-medical"></i> Request Urgent Dispatch
+                            </button>
+                            <button onclick="openBookingModal('Routine Home Visit')" class="px-7 py-4 rounded-2xl bg-forest hover:bg-forest-dark text-white font-semibold text-base shadow-lg shadow-forest/20 transition flex items-center justify-center gap-2.5">
+                                <i class="fa-regular fa-calendar-check"></i> Schedule a Home Visit
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-cream-dark">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest shrink-0">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-charcoal">Licensed KVB Vets</p>
+                                    <p class="text-xs text-muted">Kenya Veterinary Board</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-amberx shrink-0">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-charcoal">Same-Day Urgent Care</p>
+                                    <p class="text-xs text-muted">Rapid mobile dispatch</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-forest shrink-0">
+                                    <i class="fa-solid fa-paw"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-charcoal">Stress-Free for Pets</p>
+                                    <p class="text-xs text-muted">Calm home exams</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-forest-soft aspect-[4/4.3]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80" 
+                                    onerror="this.src='https://placehold.co/800x860/1B5E55/FFFFFF?text=Heart+of+Nairobi+Vetcare'"
+                                    alt="Compassionate veterinarian examining a happy dog at home" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+
+                            <!-- Floating Availability Card -->
+                            <div class="absolute -bottom-5 left-4 right-4 sm:left-6 sm:right-6 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl border border-cream-dark flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-forest-soft text-forest flex items-center justify-center shrink-0">
+                                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Mobile Team Online</p>
+                                        <p class="text-sm font-bold text-charcoal">Chat directly with a vet</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/254707963203?text=Hello%20Heart%20of%20Nairobi%20Vetcare,%20I%20would%20like%20to%20book%20a%20home%20visit." target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition shrink-0">
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Urgent Services Alert Banner Section -->
+        <section id="urgent-care" class="py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="rounded-3xl bg-gradient-to-br from-forest-dark via-forest to-forest-light text-white p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
+                    <!-- Subtle decorative paw pattern -->
+                    <i class="fa-solid fa-paw text-[10rem] text-white/5 absolute -bottom-8 -right-8 rotate-12 pointer-events-none"></i>
+
+                    <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberx/20 border border-amberx/50 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Urgent &amp; Emergency House Calls
+                            </div>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                                Pet experiencing a sudden emergency? We dispatch immediately.
+                            </h2>
+                            <p class="text-white/85 text-sm sm:text-base max-w-2xl leading-relaxed">
+                                Our mobile units carry IV fluids, emergency medications, wound care kits, and rapid diagnostic tools to stabilize and treat your pet right at home—or safely prepare them for transfer if surgery is needed.
+                            </p>
+
+                            <!-- Conditions Pills -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2">
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-bandage text-amber-300"></i> Injuries &amp; Bites
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-virus text-amber-300"></i> Sudden Illness
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-skull-crossbones text-amber-300"></i> Poisoning / Bloat
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-lungs text-amber-300"></i> Breathing Distress
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-bolt text-amber-300"></i> Seizures
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 text-sm font-medium">
+                                    <i class="fa-solid fa-temperature-high text-amber-300"></i> High Fever
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-charcoal rounded-2xl p-6 shadow-2xl space-y-4">
+                                <div class="flex items-center gap-3 pb-3 border-b border-cream-dark">
+                                    <div class="w-12 h-12 rounded-2xl bg-amberx-soft text-amberx flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone-volume text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-amberx">Direct Triage Line</p>
+                                        <p class="font-serif text-xl font-bold text-charcoal">+254 707 963 203</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-muted">
+                                    Call or WhatsApp immediately for urgent assessment. Our on-call vet will guide you with first-aid steps while our team is en route.
+                                </p>
+                                <div class="flex flex-col gap-2.5">
+                                    <a href="tel:+254707963203" class="w-full py-3.5 rounded-xl bg-amberx hover:bg-amberx-dark text-white font-bold text-sm text-center transition flex items-center justify-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-phone"></i> Call Emergency Vet Now
+                                    </a>
+                                    <a href="https://wa.me/254707963203?text=URGENT%20VET%20REQUEST:%20My%20pet%20needs%20immediate%20assistance%20in%20Nairobi." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center transition flex items-center justify-center gap-2">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i> Urgent WhatsApp Triage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberx">Comprehensive Mobile Care</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                        Full-Service Veterinary Care, Delivered Home
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">
+                        Everything your dog, cat, or small companion needs—performed gently in the safety and comfort of your living room.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-3xl p-7 border border-cream-dark shadow-sm hover:shadow-xl hover:border-forest/20 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-forest-soft text-forest flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Wellness &amp; Preventive Exams</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Thorough nose-to-tail physical checkups, weight monitoring, nutritional guidance, and early detection screenings tailored to your pet's age and breed.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Routine Home Visit', 'Wellness & Preventive Exam')" class="text-sm font-semibold text-forest hover:text-amberx flex items-center gap-2 transition">
+                            Book this service <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-3xl p-7 border border-cream-dark shadow-sm hover:shadow-xl hover:border-forest/20 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-forest-soft text-forest flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-syringe"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Vaccinations &amp; Deworming</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Puppy/kitten series, annual boosters (Rabies, DHPP, FVRCP), tick &amp; flea prevention, and routine deworming with official signed vaccination booklets.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Routine Home Visit', 'Vaccinations & Deworming')" class="text-sm font-semibold text-forest hover:text-amberx flex items-center gap-2 transition">
+                            Book this service <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-3xl p-7 border-2 border-amberx/30 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                        <span class="absolute top-6 right-6 px-2.5 py-1 rounded-full bg-amberx-soft text-amberx text-[11px] font-bold uppercase">Priority</span>
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amberx-soft text-amberx flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-truck-medical"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Urgent &amp; Emergency House Calls</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Rapid-response care for sudden vomiting, injuries, suspected poisoning, breathing issues, high fever, and acute pain—right at your gate.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Urgent Care', 'Urgent / Emergency House Call')" class="text-sm font-semibold text-amberx hover:text-amberx-dark flex items-center gap-2 transition">
+                            Request urgent dispatch <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-white rounded-3xl p-7 border border-cream-dark shadow-sm hover:shadow-xl hover:border-forest/20 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-forest-soft text-forest flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Senior Pet &amp; Palliative Care</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Gentle mobility &amp; arthritis pain management, chronic illness monitoring, quality-of-life assessments, and peaceful, dignified at-home euthanasia when it's time.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Routine Home Visit', 'Senior Pet / Palliative Care')" class="text-sm font-semibold text-forest hover:text-amberx flex items-center gap-2 transition">
+                            Book this service <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="bg-white rounded-3xl p-7 border border-cream-dark shadow-sm hover:shadow-xl hover:border-forest/20 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-forest-soft text-forest flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-kit-medical"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Minor Procedures &amp; Wound Care</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Sterile laceration cleaning and bandaging, abscess drainage, ear &amp; eye treatments, nail trims, and minor sedated procedures safely done at home.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Routine Home Visit', 'Minor Procedures & Wound Care')" class="text-sm font-semibold text-forest hover:text-amberx flex items-center gap-2 transition">
+                            Book this service <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="bg-white rounded-3xl p-7 border border-cream-dark shadow-sm hover:shadow-xl hover:border-forest/20 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-forest-soft text-forest flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2.5">Lab Diagnostics &amp; Prescriptions</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                In-home blood, urine, and stool sample collection for tick fever, CBC, organ panels, and rapid antigen tests, plus doorstep prescription refills.
+                            </p>
+                        </div>
+                        <button onclick="openBookingModal('Routine Home Visit', 'Lab Diagnostics & Prescriptions')" class="text-sm font-semibold text-forest hover:text-amberx flex items-center gap-2 transition">
+                            Book this service <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-16 sm:py-24 bg-cream-dark/60 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-forest">Simple &amp; Stress-Free</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                        How Mobile Vetcare Works
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base">
+                        Quality veterinary medicine without the carrier struggles or waiting room stress.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-cream-dark relative">
+                        <div class="w-11 h-11 rounded-full bg-forest text-white font-serif font-bold text-lg flex items-center justify-center mb-5">1</div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Call, WhatsApp, or Book</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Reach out via our booking form, phone, or WhatsApp. Share your pet’s symptoms and Nairobi location.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-cream-dark relative">
+                        <div class="w-11 h-11 rounded-full bg-forest text-white font-serif font-bold text-lg flex items-center justify-center mb-5">2</div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Mobile Team Dispatches</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            A KVB-licensed veterinarian and assistant head straight to your doorstep with a fully stocked medical kit.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-cream-dark relative">
+                        <div class="w-11 h-11 rounded-full bg-forest text-white font-serif font-bold text-lg flex items-center justify-center mb-5">3</div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Calm Care at Home</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            We examine, treat, vaccinate, or stabilize your pet right in their comfort zone—unhurried and gentle.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-cream-dark relative">
+                        <div class="w-11 h-11 rounded-full bg-amberx text-white font-serif font-bold text-lg flex items-center justify-center mb-5">4</div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal mb-2">Follow-Up &amp; Records</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Receive digital medical records, prescriptions, lab results, and WhatsApp check-ins as your pet recovers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Areas in Nairobi -->
+        <section id="service-areas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-amberx">Greater Nairobi Coverage</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                            Neighborhoods We Serve Daily
+                        </h2>
+                        <p class="text-muted text-sm sm:text-base leading-relaxed">
+                            Our mobile units are strategically stationed across Nairobi to minimize travel time during both routine visits and urgent dispatches. Tap any neighborhood below to start a booking for your area.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-forest-soft border border-forest/15 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-forest mt-1"></i>
+                            <p class="text-xs sm:text-sm text-forest-dark">
+                                Don't see your estate listed? We also cover nearby areas including <strong>Kiambu Road, Thindigua, Syokimau, and Rosslyn</strong> upon request.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-dark shadow-sm">
+                            <p class="text-xs font-bold uppercase tracking-wider text-muted mb-4">Click your neighborhood to pre-select it:</p>
+                            <div id="neighborhood-pills" class="flex flex-wrap gap-2.5 sm:gap-3">
+                                <!-- Populated via JS for interactive selection -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 sm:py-24 bg-forest text-white px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Trusted by Nairobi Families</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">
+                        Stories From Grateful Pet Parents
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Review 1 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-amber-300 text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-white/90 text-sm leading-relaxed italic mb-6">
+                                "When our Labrador suddenly collapsed from suspected poisoning late Sunday evening, Heart of Nairobi Vetcare arrived in Kilimani in under 50 minutes. They stabilized him calmly on our veranda and followed up every morning for a week. Truly lifesavers."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/15">
+                            <div class="w-10 h-10 rounded-full bg-amberx text-white font-bold flex items-center justify-center">WN</div>
+                            <div>
+                                <p class="font-bold text-sm">Wanjiku Njoroge</p>
+                                <p class="text-xs text-white/70">Kilimani • Dog Parent (Simba)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-amber-300 text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-white/90 text-sm leading-relaxed italic mb-6">
+                                "My two senior cats used to get terribly stressed in the car to the clinic. Having the vet come right to our home in Westlands for vaccinations and bloodwork completely changed the experience—they didn't even hide!"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/15">
+                            <div class="w-10 h-10 rounded-full bg-amberx text-white font-bold flex items-center justify-center">DO</div>
+                            <div>
+                                <p class="font-bold text-sm">David Ochieng</p>
+                                <p class="text-xs text-white/70">Westlands • Cat Parent (Milo &amp; Luna)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-amber-300 text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-white/90 text-sm leading-relaxed italic mb-6">
+                                "So professional, transparent with pricing, and genuinely kind. They treated our puppy's ear infection right here in Karen and sent digital records straight to WhatsApp. I won't use any other vet service."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/15">
+                            <div class="w-10 h-10 rounded-full bg-amberx text-white font-bold flex items-center justify-center">AK</div>
+                            <div>
+                                <p class="font-bold text-sm">Amina Kamau</p>
+                                <p class="text-xs text-white/70">Karen • Puppy Parent (Chai)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Embedded Quick Booking Callout Section -->
+        <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl p-8 sm:p-12 border border-cream-dark shadow-lg text-center space-y-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberx-soft text-amberx text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-regular fa-clock"></i> Fast Online Scheduling
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                    Ready to book a gentle home visit?
+                </h2>
+                <p class="text-muted text-sm sm:text-base max-w-xl mx-auto">
+                    Reserve a routine wellness appointment or trigger an urgent care dispatch request in under 60 seconds.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+                    <button onclick="openBookingModal('Urgent Care')" class="px-8 py-4 rounded-2xl bg-amberx hover:bg-amberx-dark text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-truck-medical"></i> Request Urgent Dispatch
+                    </button>
+                    <button onclick="openBookingModal('Routine Home Visit')" class="px-8 py-4 rounded-2xl bg-forest hover:bg-forest-dark text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i> Schedule a Home Visit
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-charcoal text-white pt-16 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center">
+                            <i class="fa-solid fa-heart-pulse text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-lg font-bold leading-tight">Heart of Nairobi</p>
+                            <p class="text-[10px] uppercase tracking-widest text-white/60">Vetcare &amp; Urgent Services</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/70 leading-relaxed">
+                        Bringing compassionate, KVB-licensed mobile veterinary medicine and urgent house calls right to your doorstep across Nairobi.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-base font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li><a href="#services" class="hover:text-amber-300 transition">Our Services</a></li>
+                        <li><a href="#urgent-care" class="hover:text-amber-300 transition">Urgent &amp; Emergency Care</a></li>
+                        <li><a href="#how-it-works" class="hover:text-amber-300 transition">How It Works</a></li>
+                        <li><a href="#service-areas" class="hover:text-amber-300 transition">Nairobi Service Areas</a></li>
+                        <li><a href="#testimonials" class="hover:text-amber-300 transition">Pet Parent Reviews</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-serif text-base font-bold mb-4">Contact Dispatch</h4>
+                    <ul class="space-y-3 text-sm text-white/75">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-phone text-amberx mt-1"></i>
+                            <a href="tel:+254707963203" class="hover:text-white transition">+254 707 963 203</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 mt-1 text-base"></i>
+                            <a href="https://wa.me/254707963203" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp Triage: +254 707 963 203</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-regular fa-envelope text-amberx mt-1"></i>
+                            <a href="mailto:care@heartofnairobivet.co.ke" class="hover:text-white transition">heartofnairobivetcare@gmail.com</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-amberx mt-1"></i>
+                            <span>Mobile Units Across Nairobi, Kenya</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Operating Hours -->
+                <div>
+                    <h4 class="font-serif text-base font-bold mb-4">Operating Hours</h4>
+                    <ul class="space-y-2.5 text-sm text-white/75">
+                        <li class="flex justify-between gap-2">
+                            <span>Routine Visits:</span>
+                            <span class="text-white font-medium">Mon–Sat, 8AM–6PM</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>Sunday Wellness:</span>
+                            <span class="text-white font-medium">9AM–4PM</span>
+                        </li>
+                        <li class="pt-2">
+                            <div class="p-3 rounded-xl bg-amberx/15 border border-amberx/30 text-amber-200 text-xs font-semibold flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-amberx animate-pulse shrink-0"></span>
+                                Urgent &amp; Emergency Dispatch: 24/7
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+                <p>&copy; 2026 Heart of Nairobi Vetcare and Urgent Services. All rights reserved.</p>
+                <p>Licensed Mobile Veterinary Practice • Nairobi, Kenya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Booking / Dispatch Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm">
+        <div class="bg-cream w-full max-w-xl rounded-3xl shadow-2xl border border-cream-dark overflow-hidden max-h-[92vh] flex flex-col">
+            
+            <!-- Modal Header -->
+            <div id="modal-header" class="px-6 py-5 bg-forest text-white flex items-center justify-between">
+                <div>
+                    <p id="modal-badge" class="text-[11px] font-bold uppercase tracking-widest text-white/80">Mobile House Call</p>
+                    <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold">Schedule a Home Visit</h3>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto flex-1">
+                
+                <!-- Booking Form -->
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                    
+                    <!-- Visit Type Switcher -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Visit Type</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="visitType" value="Routine Home Visit" class="peer sr-only" checked onchange="updateModalTheme(this.value)">
+                                <div class="p-3.5 rounded-2xl border-2 border-cream-dark bg-white text-center peer-checked:border-forest peer-checked:bg-forest-soft transition">
+                                    <i class="fa-regular fa-calendar-check text-forest mb-1 block"></i>
+                                    <span class="text-sm font-bold text-charcoal">Routine Visit</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="visitType" value="Urgent Care" class="peer sr-only" onchange="updateModalTheme(this.value)">
+                                <div class="p-3.5 rounded-2xl border-2 border-cream-dark bg-white text-center peer-checked:border-amberx peer-checked:bg-amberx-soft transition">
+                                    <i class="fa-solid fa-truck-medical text-amberx mb-1 block"></i>
+                                    <span class="text-sm font-bold text-charcoal">Urgent Dispatch</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- Pet Type -->
+                        <div>
+                            <label for="petType" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Pet Type</label>
+                            <select id="petType" required class="w-full px-4 py-3 rounded-xl bg-white border border-cream-dark focus:border-forest focus:outline-none text-sm font-medium">
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                                <option value="Other">Other (Rabbit, Bird, etc.)</option>
+                            </select>
+                        </div>
+
+                        <!-- Neighborhood -->
+                        <div>
+                            <label for="neighborhood" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Nairobi Neighborhood</label>
+                            <select id="neighborhood" required class="w-full px-4 py-3 rounded-xl bg-white border border-cream-dark focus:border-forest focus:outline-none text-sm font-medium">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- Preferred Date/Time -->
+                        <div>
+                            <label for="preferredDateTime" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Preferred Date &amp; Time</label>
+                            <input type="datetime-local" id="preferredDateTime" required class="w-full px-4 py-3 rounded-xl bg-white border border-cream-dark focus:border-forest focus:outline-none text-sm font-medium">
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div>
+                            <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Phone / WhatsApp Number</label>
+                            <input type="tel" id="phone" required placeholder="+254 707 963 203" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-dark focus:border-forest focus:outline-none text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label for="symptoms" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Brief Description of Symptoms / Service Needed</label>
+                        <textarea id="symptoms" rows="3" required placeholder="E.g., Annual Rabies booster, or my dog is vomiting and lethargic since morning..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-dark focus:border-forest focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full py-4 rounded-2xl bg-forest hover:bg-forest-dark text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Confirm Booking Request
+                    </button>
+                </form>
+
+                <!-- Confirmation State (Hidden initially) -->
+                <div id="booking-confirmation" class="hidden text-center py-4 space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-forest-soft text-forest flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-2xl font-bold text-charcoal">Request Received!</h4>
+                        <p class="text-sm text-muted mt-1">Our Nairobi dispatch coordinator is reviewing your details now.</p>
+                    </div>
+                    <div id="confirmation-summary" class="text-left bg-white rounded-2xl p-5 border border-cream-dark text-sm space-y-2 shadow-sm">
+                        <!-- Summary populated via JS -->
+                    </div>
+                    <p class="text-xs text-muted">
+                        We will call or WhatsApp you within <strong>10–15 minutes</strong> (faster for urgent requests) to confirm exact arrival time.
+                    </p>
+                    <button onclick="closeBookingModal()" class="px-7 py-3 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-forest-dark transition">
+                        Done
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        const neighborhoods = [
+            "Westlands", "Kilimani", "Lavington", "Kileleshwa",
+            "Karen", "Runda", "Gigiri", "Ruaraka",
+            "Muthaiga", "Lang'ata", "Parklands", "Upper Hill"
+        ];
+
+        // Populate Neighborhood Pills & Select Dropdown
+        function initNeighborhoods() {
+            const pillsContainer = document.getElementById('neighborhood-pills');
+            const selectEl = document.getElementById('neighborhood');
+
+            neighborhoods.forEach(area => {
+                // Create interactive pill
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 'area-pill px-4 py-2.5 rounded-full bg-cream border border-cream-dark text-charcoal hover:bg-forest hover:text-white hover:border-forest text-sm font-semibold flex items-center gap-2 shadow-xs';
+                pill.innerHTML = `<i class="fa-solid fa-location-dot text-xs text-amberx"></i> ${area}`;
+                pill.onclick = () => {
+                    openBookingModal('Routine Home Visit', '', area);
+                };
+                pillsContainer.appendChild(pill);
+
+                // Create select option
+                const opt = document.createElement('option');
+                opt.value = area;
+                opt.textContent = area;
+                selectEl.appendChild(opt);
+            });
+
+            // Add "Other Nairobi Area" option
+            const otherOpt = document.createElement('option');
+            otherOpt.value = "Other Nairobi Area";
+            otherOpt.textContent = "Other Nairobi Area";
+            selectEl.appendChild(otherOpt);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // Set default datetime-local to next hour
+        function setDefaultDateTime() {
+            const input = document.getElementById('preferredDateTime');
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset() + 60);
+            input.value = now.toISOString().slice(0, 16);
+        }
+
+        // Modal Functions
+        const modal = document.getElementById('booking-modal');
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationDiv = document.getElementById('booking-confirmation');
+
+        function openBookingModal(type = 'Routine Home Visit', serviceNote = '', area = '') {
+            // Reset view
+            bookingForm.classList.remove('hidden');
+            confirmationDiv.classList.add('hidden');
+
+            // Select visit type radio
+            const radios = document.getElementsByName('visitType');
+            radios.forEach(r => {
+                r.checked = (r.value === type);
+            });
+            updateModalTheme(type);
+
+            if (area) {
+                document.getElementById('neighborhood').value = area;
+            }
+            if (serviceNote) {
+                document.getElementById('symptoms').value = `Service requested: ${serviceNote}. `;
+            }
+
+            setDefaultDateTime();
+            mobileMenu.classList.add('hidden');
+            menuIcon.className = 'fa-solid fa-bars text-xl';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalTheme(visitType) {
+            const header = document.getElementById('modal-header');
+            const badge = document.getElementById('modal-badge');
+            const title = document.getElementById('modal-title');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (visitType === 'Urgent Care') {
+                header.className = 'px-6 py-5 bg-amberx text-white flex items-center justify-between transition-colors';
+                badge.textContent = 'Priority Emergency Triage';
+                title.textContent = 'Request Urgent Dispatch';
+                submitBtn.className = 'w-full py-4 rounded-2xl bg-amberx hover:bg-amberx-dark text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2';
+                submitBtn.innerHTML = '<i class="fa-solid fa-truck-medical"></i> Dispatch Urgent Vet Team';
+            } else {
+                header.className = 'px-6 py-5 bg-forest text-white flex items-center justify-between transition-colors';
+                badge.textContent = 'Mobile House Call';
+                title.textContent = 'Schedule a Home Visit';
+                submitBtn.className = 'w-full py-4 rounded-2xl bg-forest hover:bg-forest-dark text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2';
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Confirm Booking Request';
+            }
+        }
+
+        // Close modal when clicking backdrop
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeBookingModal();
+        });
+
+        // Handle Form Submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+
+            const visitType = document.querySelector('input[name="visitType"]:checked').value;
+            const petType = document.getElementById('petType').value;
+            const neighborhood = document.getElementById('neighborhood').value;
+            const dateTimeRaw = document.getElementById('preferredDateTime').value;
+            const phone = document.getElementById('phone').value;
+            const symptoms = document.getElementById('symptoms').value;
+
+            const refNumber = 'HNV-' + Math.floor(10000 + Math.random() * 90000);
+            const formattedDate = new Date(dateTimeRaw).toLocaleString('en-KE', {
+                weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById('confirmation-summary').innerHTML = `
+                <div class="flex justify-between pb-2 border-b border-cream-dark">
+                    <span class="text-muted">Reference ID</span>
+                    <span class="font-bold text-forest">${refNumber}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-muted">Visit Type</span>
+                    <span class="font-bold ${visitType === 'Urgent Care' ? 'text-amberx' : 'text-charcoal'}">${visitType}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-muted">Pet &amp; Location</span>
+                    <span class="font-semibold text-charcoal">${petType} • ${neighborhood}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-muted">Preferred Time</span>
+                    <span class="font-semibold text-charcoal">${formattedDate}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-muted">Phone / WhatsApp</span>
+                    <span class="font-semibold text-charcoal">${phone}</span>
+                </div>
+                <div class="pt-2 border-t border-cream-dark">
+                    <span class="text-muted block text-xs mb-1">Notes / Symptoms</span>
+                    <span class="text-charcoal text-xs leading-relaxed">${symptoms}</span>
+                </div>
+            `;
+
+            bookingForm.classList.add('hidden');
+            confirmationDiv.classList.remove('hidden');
+            bookingForm.reset();
+        }
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Initialize page elements
+        initNeighborhoods();
+        setDefaultDateTime();
+    </script>
+</body>
+</html>
+```
